@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Edu Learners : Contact Us</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta name="description" content="Get in touch with EduLearners — we'd love to hear from you!">
+    <link href="img/icon.png" rel="icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="css/auth.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Nunito', sans-serif; background: #f0f2f5; }
+
+        .contact-container { padding: 30px; max-width: 1100px; margin: 0 auto; }
+
+        /* Hero */
+        .contact-hero {
+            background: linear-gradient(135deg, #181d38 0%, #2d3561 50%, #fb873f 100%);
+            border-radius: 20px;
+            padding: 40px;
+            color: #fff;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        .contact-hero::before {
+            content: '';
+            position: absolute;
+            top: -60%;
+            right: -15%;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(251,135,63,0.25) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .contact-hero h1 { font-size: 2rem; font-weight: 800; margin-bottom: 8px; position: relative; }
+        .contact-hero h1 span { color: #fb873f; }
+        .contact-hero p { font-size: 0.95rem; opacity: 0.85; position: relative; }
+
+        /* Layout */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        /* Info Cards */
+        .info-section { display: flex; flex-direction: column; gap: 16px; }
+        .info-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            transition: all 0.3s;
+        }
+        .info-card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .info-icon.orange { background: rgba(251,135,63,0.12); color: #fb873f; }
+        .info-icon.blue { background: rgba(52,152,219,0.12); color: #3498db; }
+        .info-icon.green { background: rgba(39,174,96,0.12); color: #27ae60; }
+        .info-icon.purple { background: rgba(142,68,173,0.12); color: #8e44ad; }
+        .info-card h4 { font-size: 0.95rem; font-weight: 800; color: #181d38; margin-bottom: 4px; }
+        .info-card p { font-size: 0.85rem; color: #5e6d82; line-height: 1.6; }
+        .info-card a { color: #fb873f; text-decoration: none; font-weight: 700; }
+
+        /* Social Links */
+        .social-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .social-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .social-btn:hover { transform: translateY(-3px); }
+        .social-btn.twitter { background: #1da1f2; }
+        .social-btn.facebook { background: #1877f2; }
+        .social-btn.youtube { background: #ff0000; }
+        .social-btn.linkedin { background: #0077b5; }
+
+        /* Form */
+        .form-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+        }
+        .form-card h3 { font-size: 1.2rem; font-weight: 800; color: #181d38; margin-bottom: 20px; }
+        .form-card h3 i { color: #fb873f; margin-right: 8px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 0.82rem; font-weight: 700; color: #5e6d82; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e8ecf1;
+            border-radius: 12px;
+            font-size: 0.92rem;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 600;
+            color: #181d38;
+            transition: all 0.2s;
+            background: #fafbfc;
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: #fb873f;
+            box-shadow: 0 0 0 3px rgba(251,135,63,0.1);
+            background: #fff;
+        }
+        .form-group textarea { min-height: 120px; resize: vertical; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #fb873f, #f06d20);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Nunito', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(251,135,63,0.35); }
+
+        /* Success Message */
+        .success-msg {
+            display: none;
+            background: rgba(39,174,96,0.1);
+            border: 2px solid #27ae60;
+            border-radius: 12px;
+            padding: 16px 20px;
+            color: #27ae60;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-top: 16px;
+            text-align: center;
+        }
+        .success-msg.show { display: block; animation: fadeSlide 0.4s ease; }
+        @keyframes fadeSlide { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* FAQ */
+        .faq-section { margin-bottom: 30px; }
+        .faq-section h2 { font-size: 1.3rem; font-weight: 800; color: #181d38; margin-bottom: 16px; }
+        .faq-section h2 i { color: #fb873f; margin-right: 8px; }
+        .faq-item {
+            background: #fff;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+            overflow: hidden;
+        }
+        .faq-q {
+            padding: 16px 20px;
+            font-weight: 700;
+            color: #181d38;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.92rem;
+            transition: background 0.2s;
+        }
+        .faq-q:hover { background: #fafbfc; }
+        .faq-q i { color: #fb873f; transition: transform 0.3s; font-size: 0.8rem; }
+        .faq-q.open i { transform: rotate(180deg); }
+        .faq-a {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            font-size: 0.88rem;
+            color: #5e6d82;
+            line-height: 1.7;
+        }
+        .faq-a.open { max-height: 200px; padding: 0 20px 16px; }
+
+        @media (max-width: 768px) {
+            .contact-container { padding: 16px; }
+            .contact-hero { padding: 28px 20px; }
+            .contact-hero h1 { font-size: 1.5rem; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="dash-body">
+
+    <!-- Sidebar -->
+    <nav class="dash-sidebar" id="dashSidebar">
+        <a href="index.html" class="sidebar-brand">
+            <img src="img/icon.png" alt="Logo">
+            <span>Edu<em>Learners</em></span>
+        </a>
+        <button class="sidebar-collapse-btn" onclick="collapseSidebar()" title="Collapse sidebar"><i class="fas fa-bars"></i></button>
+        <div class="sidebar-nav">
+            <div class="sidebar-label">Main</div>
+            <a href="student-dashboard.html" class="sidebar-link"><i class="fas fa-th-large"></i> <span>Dashboard</span></a>
+            <a href="courses.html" class="sidebar-link"><i class="fas fa-book-open"></i> <span>All Courses</span></a>
+            <a href="analytics.html" class="sidebar-link"><i class="fas fa-chart-line"></i> <span>Analytics</span></a>
+
+            <div class="sidebar-label">Pages</div>
+            <a href="about.html" class="sidebar-link"><i class="fas fa-info-circle"></i> <span>About Us</span></a>
+            <a href="contact.html" class="sidebar-link active"><i class="fas fa-envelope"></i> <span>Contact</span></a>
+        </div>
+        <div class="sidebar-footer">
+            <button class="sidebar-logout" onclick="Auth.logout()"><i class="fas fa-sign-out-alt"></i> <span>Log Out</span></button>
+        </div>
+    </nav>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <!-- Top Bar -->
+    <div class="dash-topbar">
+        <div style="display:flex;align-items:center;">
+            <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+            <span style="font-weight:700;color:#181d38;font-size:1.1rem;">Contact Us</span>
+        </div>
+        <div class="dash-user"></div>
+    </div>
+
+    <!-- Content -->
+    <div class="dash-container">
+        <div class="contact-container">
+
+            <!-- Hero -->
+            <div class="contact-hero">
+                <h1>Get in <span>Touch</span></h1>
+                <p>Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+            </div>
+
+            <!-- Contact Grid -->
+            <div class="contact-grid">
+
+                <!-- Info Cards -->
+                <div class="info-section">
+                    <div class="info-card">
+                        <div class="info-icon orange"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <h4>Our Location</h4>
+                            <p>Greater Noida, Uttar Pradesh, India</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon blue"><i class="fas fa-phone-alt"></i></div>
+                        <div>
+                            <h4>Phone Number</h4>
+                            <p><a href="tel:+917651970157">+91 7651970157</a></p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon green"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <h4>Email Address</h4>
+                            <p><a href="mailto:Edulearner@gmail.com">Edulearner@gmail.com</a></p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon purple"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <h4>Working Hours</h4>
+                            <p>Mon — Fri: 9:00 AM to 6:00 PM IST</p>
+                        </div>
+                    </div>
+                    <div style="background:#fff;border-radius:16px;padding:24px;box-shadow:0 4px 20px rgba(0,0,0,0.04);">
+                        <h4 style="font-size:0.95rem;font-weight:800;color:#181d38;margin-bottom:12px;">Follow Us</h4>
+                        <div class="social-row">
+                            <a href="#" class="social-btn twitter"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-btn facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-btn youtube"><i class="fab fa-youtube"></i></a>
+                            <a href="#" class="social-btn linkedin"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="form-card">
+                    <h3><i class="fas fa-paper-plane"></i>Send us a Message</h3>
+                    <form id="contactForm" onsubmit="handleSubmit(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>First Name</label>
+                                <input type="text" placeholder="John" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Last Name</label>
+                                <input type="text" placeholder="Doe">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Subject</label>
+                            <select>
+                                <option value="">Select a topic...</option>
+                                <option>General Inquiry</option>
+                                <option>Course Feedback</option>
+                                <option>Technical Support</option>
+                                <option>Partnership</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea placeholder="Tell us how we can help..."></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Send Message</button>
+                    </form>
+                    <div class="success-msg" id="successMsg"><i class="fas fa-check-circle"></i> Your message has been sent successfully! We'll get back to you soon.</div>
+                </div>
+            </div>
+
+            <!-- FAQ -->
+            <div class="faq-section">
+                <h2><i class="fas fa-question-circle"></i>Frequently Asked Questions</h2>
+                <div class="faq-item">
+                    <div class="faq-q" onclick="toggleFaq(this)">How do I enroll in a course? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-a">Simply browse our courses page, click on any course you're interested in, and hit the "Enroll" button. You'll be able to start learning immediately!</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q" onclick="toggleFaq(this)">Are the courses free? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-a">Many of our courses are completely free! Some premium courses have a small fee, which is clearly marked on the course page.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q" onclick="toggleFaq(this)">Do I get a certificate after completion? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-a">Yes! After successfully completing the final test of any course, you'll receive a downloadable certificate of completion.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q" onclick="toggleFaq(this)">How can I reset my password? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-a">Click on "Forgot Password" on the login page and enter your email. You'll receive a link to reset your password.</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function collapseSidebar() {
+            document.body.classList.toggle('sidebar-collapsed');
+            localStorage.setItem('sidebarCollapsed', document.body.classList.contains('sidebar-collapsed'));
+        }
+        if (localStorage.getItem('sidebarCollapsed') === 'true') { document.body.classList.add('sidebar-collapsed'); }
+        function toggleSidebar() {
+            document.getElementById('dashSidebar').classList.toggle('open');
+            document.getElementById('sidebarOverlay').classList.toggle('show');
+        }
+        function handleSubmit(e) {
+            e.preventDefault();
+            document.getElementById('successMsg').classList.add('show');
+            e.target.reset();
+            setTimeout(() => { document.getElementById('successMsg').classList.remove('show'); }, 5000);
+        }
+        function toggleFaq(el) {
+            el.classList.toggle('open');
+            el.nextElementSibling.classList.toggle('open');
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Edu Learners : Course</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="img/icon.png" rel="icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/auth.css" rel="stylesheet">
+    <link href="css/features.css" rel="stylesheet">
+    <style>
+        .course-page{font-family:'Nunito',sans-serif}
+        .topic-card{background:#fff;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.04);margin-bottom:20px;overflow:hidden;transition:.3s}
+        .topic-card:hover{box-shadow:0 8px 30px rgba(0,0,0,.08)}
+        .topic-header{padding:18px 24px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:#fafbfc;border-bottom:1px solid #f0f2f5}
+        .topic-header h5{margin:0;font-weight:700;color:#181d38;font-size:1rem}
+        .topic-header .topic-num{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#fb873f,#f06d20);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;margin-right:14px;flex-shrink:0}
+        .topic-header .chevron{transition:transform .3s;color:#9ba5b3}
+        .topic-header.active .chevron{transform:rotate(180deg)}
+        .topic-body{padding:24px;display:none}
+        .topic-body.show{display:block;animation:fadeSlide .4s ease}
+        @keyframes fadeSlide{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+        .notes-content{background:#f8f9fa;border-radius:12px;padding:20px;font-size:.92rem;line-height:1.7;color:#3d4f6f;margin-bottom:16px;white-space:pre-wrap}
+        .notes-content code,.notes-content pre{background:#e9ecef;padding:2px 6px;border-radius:4px;font-size:.85rem;color:#e74c3c}
+        .notes-content pre{display:block;padding:12px;margin:8px 0;white-space:pre-wrap}
+        .video-link{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;background:#e74c3c;color:#fff;border-radius:10px;text-decoration:none;font-weight:700;font-size:.9rem;transition:.3s;margin-bottom:16px}
+        .video-link:hover{background:#c0392b;color:#fff;transform:translateY(-2px);box-shadow:0 8px 20px rgba(231,76,60,.3)}
+        .quiz-section{background:linear-gradient(135deg,#fff5ee,#fff0e6);border:2px solid #fde3cf;border-radius:14px;padding:24px;margin-top:16px}
+        .quiz-section h6{color:#fb873f;font-weight:800;margin-bottom:16px;font-size:1rem}
+        .quiz-q{margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid #fde3cf}
+        .quiz-q:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+        .quiz-q p{font-weight:700;color:#181d38;margin-bottom:10px;font-size:.92rem}
+        .quiz-opts label{display:block;padding:10px 14px;margin-bottom:6px;background:#fff;border:2px solid #e8ecf1;border-radius:10px;cursor:pointer;font-size:.88rem;transition:.2s}
+        .quiz-opts label:hover{border-color:#ffc09f;background:#fff8f4}
+        .quiz-opts input:checked+span{font-weight:700}
+        .quiz-opts label.correct{border-color:#27ae60;background:#eafaf1;color:#27ae60}
+        .quiz-opts label.wrong{border-color:#e74c3c;background:#fdf0ef;color:#e74c3c}
+        .quiz-submit{padding:10px 28px;background:linear-gradient(135deg,#fb873f,#f06d20);color:#fff;border:none;border-radius:10px;font-weight:700;font-family:'Nunito',sans-serif;cursor:pointer;font-size:.9rem;transition:.3s;margin-top:10px}
+        .quiz-submit:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(251,135,63,.3)}
+        .quiz-result{margin-top:12px;padding:12px 16px;border-radius:10px;font-weight:700;font-size:.9rem;display:none}
+        .quiz-result.show{display:block}
+        .sidebar-card{background:#fff;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.04);padding:20px;margin-bottom:20px;position:sticky;top:90px}
+        .sidebar-card img{width:100%;border-radius:12px;margin-bottom:16px}
+        .sidebar-info{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f0f2f5;font-size:.88rem;color:#3d4f6f}
+        .sidebar-info:last-child{border-bottom:none}
+        .sidebar-info i{color:#fb873f;width:20px}
+        .enroll-btn{width:100%;padding:14px;background:linear-gradient(135deg,#fb873f,#f06d20);color:#fff;border:none;border-radius:12px;font-weight:700;font-family:'Nunito',sans-serif;font-size:1rem;cursor:pointer;transition:.3s;margin-top:16px}
+        .enroll-btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(251,135,63,.35)}
+        .skill-badge{display:inline-block;padding:6px 16px;background:rgba(251,135,63,.1);color:#fb873f;border-radius:20px;font-size:.82rem;font-weight:700;margin:4px}
+        .course-meta{display:flex;gap:20px;flex-wrap:wrap;margin:12px 0}
+        .course-meta span{font-size:.9rem;color:#5e6d82}
+        .course-meta i{color:#fb873f;margin-right:4px}
+        .progress-banner{background:linear-gradient(135deg,#27ae60,#2ecc71);color:#fff;border-radius:12px;padding:16px 24px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center}
+        .progress-banner h6{margin:0;font-weight:700}
+    </style>
+</head>
+<body class="dash-body">
+    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" style="width:3rem;height:3rem;" role="status"><span class="sr-only">Loading...</span></div>
+    </div>
+
+    <!-- Sidebar -->
+    <nav class="dash-sidebar" id="dashSidebar">
+        <a href="index.html" class="sidebar-brand">
+            <img src="img/icon.png" alt="Logo">
+            <span>Edu<em>Learners</em></span>
+        </a>
+        <button class="sidebar-collapse-btn" onclick="collapseSidebar()" title="Collapse sidebar"><i class="fas fa-bars"></i></button>
+        <div class="sidebar-nav">
+            <div class="sidebar-label">Main</div>
+            <a href="student-dashboard.html" class="sidebar-link"><i class="fas fa-th-large"></i> <span>Dashboard</span></a>
+            <a href="courses.html" class="sidebar-link"><i class="fas fa-book-open"></i> <span>All Courses</span></a>
+            <a href="analytics.html" class="sidebar-link"><i class="fas fa-chart-line"></i> <span>Analytics</span></a>
+
+            <div class="sidebar-label">Pages</div>
+            <a href="about.html" class="sidebar-link"><i class="fas fa-info-circle"></i> <span>About Us</span></a>
+            <a href="contact.html" class="sidebar-link"><i class="fas fa-envelope"></i> <span>Contact</span></a>
+        </div>
+        <div class="sidebar-footer">
+            <button class="sidebar-logout" onclick="Auth.logout()"><i class="fas fa-sign-out-alt"></i> <span>Log Out</span></button>
+        </div>
+    </nav>
+
+    <!-- Mobile overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <div class="main-wrapper">
+    <!-- Top Bar -->
+    <div class="dash-topbar">
+        <div style="display:flex;align-items:center;">
+            <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+            <span style="font-weight:700;color:#181d38;font-size:1.1rem;margin-left:10px;" id="topbarTitle">Edu Learners</span>
+        </div>
+        <div class="dash-user">
+            <!-- Dynamic User/Login area populated by js/auth.js -->
+        </div>
+    </div>
+
+    <div class="container-fluid bg-primary py-5 mb-4 page-header">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <h1 class="display-4 text-white animated slideInDown" id="courseTitle">Loading...</h1>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb justify-content-center">
+                            <li class="breadcrumb-item"><a class="text-white" href="index.html">Home</a></li>
+                            <li class="breadcrumb-item"><a class="text-white" href="courses.html">Courses</a></li>
+                            <li class="breadcrumb-item text-white active" id="breadcrumbTitle">Course</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container course-page" id="courseContainer" style="display:none;">
+        <div class="row">
+            <div class="col-lg-8">
+                <h2 id="cTitle" style="font-weight:800;color:#181d38;"></h2>
+                <p id="cDesc" style="color:#5e6d82;font-size:1.05rem;line-height:1.7;"></p>
+                <div class="course-meta" id="cMeta"></div>
+                <div style="margin:20px 0" id="cSkills"></div>
+
+                <h3 style="font-weight:800;color:#181d38;margin:30px 0 20px;">
+                    <i class="fas fa-book-open" style="color:#fb873f;margin-right:8px;"></i>Course Topics
+                </h3>
+                <div id="topicsContainer"></div>
+            </div>
+            <div class="col-lg-4">
+                <div class="sidebar-card" id="sidebar"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid bg-dark text-light footer pt-5 mt-5" style="font-family:'Nunito',sans-serif;">
+        <div class="container py-4">
+            <div class="text-center">
+                <p>&copy; <a class="border-bottom text-light" href="index.html">Edu Learners</a>, All Right Reserved.</p>
+            </div>
+        </div>
+    </div>
+
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/enrollment.js"></script>
+    <script src="js/courses-data.js"></script>
+    <script src="js/dark-mode.js"></script>
+    <script src="js/gamification.js"></script>
+    <script src="js/certificate.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script>
+    (function(){
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id');
+        const course = id ? COURSES[id] : null;
+
+        if (!course) {
+            document.getElementById('courseTitle').textContent = 'Course Not Found';
+            return;
+        }
+
+        document.title = 'Edu Learners : ' + course.title;
+        document.getElementById('courseTitle').textContent = course.title;
+        document.getElementById('breadcrumbTitle').textContent = course.title;
+        document.getElementById('cTitle').textContent = course.title;
+        document.getElementById('cDesc').textContent = course.description;
+        document.getElementById('courseContainer').style.display = 'block';
+
+        // Meta
+        document.getElementById('cMeta').innerHTML =
+            '<span><i class="fas fa-star text-warning"></i> '+course.rating+'</span>'+
+            '<span><i class="fas fa-user-graduate"></i> '+course.learners+' Learners</span>'+
+            '<span><i class="fas fa-signal"></i> '+course.level+'</span>'+
+            '<span><i class="fas fa-clock"></i> '+course.duration+'</span>'+
+            '<span><i class="fas fa-chalkboard-teacher"></i> '+course.instructor+'</span>';
+
+        // Skills
+        document.getElementById('cSkills').innerHTML = '<h5 style="font-weight:800;color:#181d38;">Skills you\'ll gain</h5>' +
+            course.skills.map(s => '<span class="skill-badge">'+s+'</span>').join('');
+
+        // Sidebar
+        document.getElementById('sidebar').innerHTML =
+            '<img src="'+course.img+'" alt="'+course.title+'">'+
+            '<h4 style="font-weight:800;color:#181d38;margin-bottom:4px;">'+course.price+'</h4>'+
+            '<div class="sidebar-info"><span><i class="fas fa-clock"></i> Duration</span><span>'+course.duration+'</span></div>'+
+            '<div class="sidebar-info"><span><i class="fas fa-book"></i> Topics</span><span>'+course.topics.length+'</span></div>'+
+            '<div class="sidebar-info"><span><i class="fas fa-signal"></i> Level</span><span>'+course.level+'</span></div>'+
+            '<div class="sidebar-info"><span><i class="fas fa-globe"></i> Language</span><span>English</span></div>'+
+            '<div class="sidebar-info"><span><i class="fas fa-certificate"></i> Certificate</span><span>Yes</span></div>'+
+            '<button id="enrollBtn" class="enroll-btn"><i class="fas fa-graduation-cap me-2"></i>Enroll Now</button>';
+
+        // Handle Enrollment
+        (async function() {
+            if (typeof Enrollment !== 'undefined') {
+                const btn = document.getElementById('enrollBtn');
+                const isEnrolled = await Enrollment.isEnrolled(id);
+                if (isEnrolled) {
+                    btn.innerHTML = '<i class="fas fa-check-circle me-2"></i>Enrolled';
+                    btn.disabled = true;
+                    btn.style.opacity = '0.7';
+                    btn.style.cursor = 'default';
+                } else {
+                    btn.addEventListener('click', async function() {
+                        const originalText = btn.innerHTML;
+                        btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Enrolling...';
+                        btn.disabled = true;
+                        
+                        const res = await Enrollment.enroll(id);
+                        if (res.success) {
+                            alert('Enrolled successfully! Happy learning.');
+                            btn.innerHTML = '<i class="fas fa-check-circle me-2"></i>Enrolled';
+                            btn.style.opacity = '0.7';
+                            btn.style.cursor = 'default';
+                        } else {
+                            if (res.message === 'You are already enrolled in this course!') {
+                                btn.innerHTML = '<i class="fas fa-check-circle me-2"></i>Enrolled';
+                                btn.style.opacity = '0.7';
+                                btn.style.cursor = 'default';
+                            } else {
+                                alert(res.message || 'Please log in to enroll in courses.');
+                                btn.innerHTML = originalText;
+                                btn.disabled = false;
+                            }
+                        }
+                    });
+                }
+            }
+        })();
+
+        // Topics
+        window.completedTopics = new Set();
+        if (typeof Gamification !== 'undefined') {
+            const data = Gamification.getData();
+            data.completedTopics.forEach(k => {
+                if (k.startsWith(id + '_')) {
+                    window.completedTopics.add(parseInt(k.split('_')[1]));
+                }
+            });
+        }
+        const local = JSON.parse(localStorage.getItem('completed_' + id) || '[]');
+        local.forEach(idx => window.completedTopics.add(idx));
+
+        // Sync existing progress to Supabase on page load
+        if (typeof Enrollment !== 'undefined' && window.completedTopics.size > 0 && course) {
+            const progressPct = Math.round((window.completedTopics.size / course.topics.length) * 100);
+            Enrollment.updateProgress(id, progressPct);
+        }
+        
+        const tc = document.getElementById('topicsContainer');
+        course.topics.forEach(function(topic, i){
+            const card = document.createElement('div');
+            card.className = 'topic-card';
+            let quizHTML = '';
+            if (topic.quiz && topic.quiz.length) {
+                quizHTML = '<div class="quiz-section"><h6><i class="fas fa-question-circle me-2"></i>Quick Quiz — '+topic.title+'</h6>';
+                topic.quiz.forEach(function(q, qi){
+                    quizHTML += '<div class="quiz-q" data-ans="'+q.ans+'" data-qid="q'+i+'_'+qi+'">';
+                    quizHTML += '<p>'+(qi+1)+'. '+escHTML(q.q)+'</p><div class="quiz-opts">';
+                    q.opts.forEach(function(o, oi){
+                        quizHTML += '<label id="lbl_q'+i+'_'+qi+'_'+oi+'"><input type="radio" name="q'+i+'_'+qi+'" value="'+oi+'" style="margin-right:8px;"><span>'+escHTML(o)+'</span></label>';
+                    });
+                    quizHTML += '</div></div>';
+                });
+                quizHTML += '<button class="quiz-submit" onclick="checkQuiz('+i+')">Check Answers</button>';
+                quizHTML += '<div class="quiz-result" id="result_'+i+'"></div></div>';
+            }
+
+            card.innerHTML =
+                '<div class="topic-header" onclick="toggleTopic(this)">'+
+                    '<div style="display:flex;align-items:center;"><span class="topic-num">'+(i+1)+'</span><h5>'+topic.title+'</h5></div>'+
+                    '<i class="fas fa-chevron-down chevron"></i>'+
+                '</div>'+
+                '<div class="topic-body'+(i===0?' show':'')+'">'+
+                    '<h6 style="font-weight:700;color:#181d38;margin-bottom:12px;"><i class="fas fa-file-alt me-2" style="color:#fb873f;"></i>Study Notes <button class="tts-btn" onclick="TTS.speak(COURSES[new URLSearchParams(window.location.search).get(\'id\')].topics['+i+'].notes, this)"><i class="fas fa-volume-up me-1"></i>Listen</button> <span class="font-controls"><button onclick="FontSize.change(-5)" title="Decrease font">A-</button><button onclick="FontSize.change(5)" title="Increase font">A+</button></span></h6>'+
+                    '<div class="notes-content">'+formatNotes(topic.notes)+'</div>'+
+                    (topic.video ? '<a href="'+topic.video+'" target="_blank" class="video-link"><i class="fab fa-youtube"></i> Watch Video Lesson</a>' : '')+
+                    quizHTML+
+                '</div>';
+            if(i===0) card.querySelector('.topic-header').classList.add('active');
+            tc.appendChild(card);
+        });
+
+        if (course.masterQuiz) {
+            const mqCard = document.createElement('div');
+            mqCard.className = 'topic-card master-quiz-card';
+            mqCard.id = 'masterQuizCard';
+            mqCard.innerHTML = `
+                <div class="topic-header active" onclick="toggleTopic(this)" style="background:#fff3cd;border:1px solid #ffeeba;">
+                    <div style="display:flex;align-items:center;"><span class="topic-num" style="background:#ffc107;color:#000;"><i class="fas fa-trophy"></i></span><h5 style="color:#856404;margin-bottom:0;">Final Master Test</h5></div>
+                    <i class="fas fa-chevron-down chevron"></i>
+                </div>
+                <div class="topic-body show" id="masterQuizBody" style="border:1px solid #ffeeba;border-top:none;padding:25px;">
+                    <p id="mqStatusText" style="color:#666;"><i class="fas fa-lock me-2"></i>Complete all topic quizzes to unlock the Final Master Test.</p>
+                    <button id="startMasterBtn" class="btn btn-primary" disabled style="opacity:0.5;cursor:not-allowed;">Start Final Test</button>
+                    <div id="masterQuizContent" style="display:none;margin-top:20px;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;background:#181d38;color:#fff;padding:10px 15px;border-radius:5px;margin-bottom:20px;">
+                            <h6 style="margin:0;color:#fff;"><i class="fas fa-stopwatch me-2"></i>Time Remaining</h6>
+                            <h5 style="margin:0;color:#fb873f;font-weight:bold;" id="mqTimer">--:--</h5>
+                        </div>
+                        <div id="mqQuestions"></div>
+                        <button class="quiz-submit mt-3" onclick="submitMasterQuiz()" id="submitMqBtn" style="background:#27ae60;">Submit Test</button>
+                        <div class="quiz-result" id="mqResult"></div>
+                    </div>
+                </div>
+            `;
+            tc.appendChild(mqCard);
+            checkMasterQuizUnlock(id);
+        }
+
+    })();
+
+    function escHTML(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    function formatNotes(text){
+        // First escape HTML so tags like <h1>, <div> show as text
+        text = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+        // Then apply markdown-like formatting
+        return text.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
+                   .replace(/```([\s\S]*?)```/g,'<pre>$1</pre>')
+                   .replace(/`(.*?)`/g,'<code>$1</code>')
+                   .replace(/\n/g,'<br>');
+    }
+
+    function toggleTopic(el){
+        const body = el.nextElementSibling;
+        const isOpen = body.classList.contains('show');
+        // Close all
+        document.querySelectorAll('.topic-body').forEach(b => b.classList.remove('show'));
+        document.querySelectorAll('.topic-header').forEach(h => h.classList.remove('active'));
+        if (!isOpen) {
+            body.classList.add('show');
+            el.classList.add('active');
+        }
+    }
+
+    window.masterQuizInterval = null;
+
+    function checkMasterQuizUnlock(courseId) {
+        const course = COURSES[courseId];
+        if (!course || !course.masterQuiz) return;
+        
+        const isMasterDone = localStorage.getItem('master_done_' + courseId);
+        if (isMasterDone) {
+            const btn = document.getElementById('startMasterBtn');
+            if (btn) {
+                btn.disabled = true;
+                btn.style.opacity = '0.5';
+                btn.style.cursor = 'not-allowed';
+                btn.innerText = 'Test Completed';
+                const score = localStorage.getItem('master_score_' + courseId);
+                document.getElementById('mqStatusText').innerHTML = '<i class="fas fa-check-circle me-2" style="color:#27ae60;"></i>You have successfully completed this Master Test! Score: ' + score + '%';
+            }
+            return;
+        }
+
+        if (window.completedTopics && window.completedTopics.size >= course.topics.length) {
+            const btn = document.getElementById('startMasterBtn');
+            if (btn && btn.disabled) {
+                btn.disabled = false;
+                btn.style.opacity = '1';
+                btn.style.cursor = 'pointer';
+                btn.onclick = startMasterQuiz;
+                document.getElementById('mqStatusText').innerHTML = '<i class="fas fa-unlock me-2" style="color:#28a745;"></i>You have unlocked the Final Master Test! Good luck.';
+            }
+        }
+    }
+
+    function startMasterQuiz() {
+        const courseId = new URLSearchParams(window.location.search).get('id');
+        const course = COURSES[courseId];
+        if (!course || !course.masterQuiz) return;
+        
+        document.getElementById('startMasterBtn').style.display = 'none';
+        document.getElementById('mqStatusText').style.display = 'none';
+        const content = document.getElementById('masterQuizContent');
+        content.style.display = 'block';
+        
+        let qHTML = '';
+        course.masterQuiz.quiz.forEach((q, qi) => {
+            qHTML += '<div class="quiz-q" data-ans="'+q.ans+'" data-qid="mq_'+qi+'" style="background:#f8f9fa;padding:15px;border-radius:5px;margin-bottom:15px;">';
+            qHTML += '<p style="font-weight:600;color:#181d38;font-size:1.05rem;">'+(qi+1)+'. '+escHTML(q.q)+'</p><div class="quiz-opts">';
+            q.opts.forEach((o, oi) => {
+                qHTML += '<label id="lbl_mq_'+qi+'_'+oi+'" style="display:block;margin-bottom:8px;cursor:pointer;"><input type="radio" name="mq_'+qi+'" value="'+oi+'" style="margin-right:10px;"><span>'+escHTML(o)+'</span></label>';
+            });
+            qHTML += '</div></div>';
+        });
+        document.getElementById('mqQuestions').innerHTML = qHTML;
+        
+        let timeRemaining = course.masterQuiz.duration;
+        updateTimerDisplay(timeRemaining);
+        
+        window.masterQuizInterval = setInterval(() => {
+            timeRemaining--;
+            updateTimerDisplay(timeRemaining);
+            if (timeRemaining <= 0) {
+                clearInterval(window.masterQuizInterval);
+                submitMasterQuiz();
+            }
+        }, 1000);
+    }
+    
+    function updateTimerDisplay(seconds) {
+        if (seconds < 0) seconds = 0;
+        const m = Math.floor(seconds / 60).toString().padStart(2, '0');
+        const s = (seconds % 60).toString().padStart(2, '0');
+        const el = document.getElementById('mqTimer');
+        if(el) {
+            el.innerText = m + ':' + s;
+            if (seconds <= 30) el.style.color = '#e74c3c';
+        }
+    }
+    
+    function submitMasterQuiz() {
+        if (window.masterQuizInterval) clearInterval(window.masterQuizInterval);
+        
+        const courseId = new URLSearchParams(window.location.search).get('id');
+        const course = COURSES[courseId];
+        let correct = 0;
+        
+        course.masterQuiz.quiz.forEach((q, qi) => {
+            const selected = document.querySelector('input[name="mq_'+qi+'"]:checked');
+            const ans = q.ans;
+            q.opts.forEach((_,oi) => {
+                const lbl = document.getElementById('lbl_mq_'+qi+'_'+oi);
+                if (lbl) lbl.className = '';
+            });
+            const correctLbl = document.getElementById('lbl_mq_'+qi+'_'+ans);
+            if(correctLbl) correctLbl.classList.add('correct');
+            
+            if(selected) {
+                if(parseInt(selected.value) === ans) correct++;
+                else {
+                    const wrongLbl = document.getElementById('lbl_mq_'+qi+'_'+parseInt(selected.value));
+                    if(wrongLbl) wrongLbl.classList.add('wrong');
+                }
+            }
+            document.querySelectorAll('input[name="mq_'+qi+'"]').forEach(inp => inp.disabled = true);
+        });
+        
+        const btn = document.getElementById('submitMqBtn');
+        if(btn) btn.style.display = 'none';
+        
+        const r = document.getElementById('mqResult');
+        const pct = Math.round(correct / course.masterQuiz.quiz.length * 100);
+        r.className = 'quiz-result show';
+        r.style.background = pct >= 80 ? '#eafaf1' : '#fdf0ef';
+        r.style.color = pct >= 80 ? '#27ae60' : '#e74c3c';
+        r.innerHTML = '<i class="fas fa-'+(pct>=80?'check-circle':'times-circle')+' me-2"></i>Master Quiz Score: '+correct+'/'+course.masterQuiz.quiz.length+' ('+pct+'%) '+(pct>=80?'— Outstanding!':'— Review the course and try again.');
+        
+        if (pct >= 80) {
+            localStorage.setItem('master_done_' + courseId, 'true');
+            localStorage.setItem('master_score_' + courseId, pct);
+            
+            (async function(){
+                const user = await (typeof Auth !== 'undefined' ? Auth.getCurrentUser() : null);
+                const studentName = user ? user.full_name : 'Student';
+                if(typeof Certificate !== 'undefined') {
+                    setTimeout(function(){ Certificate.showModal(studentName, course.title + " Master", pct); }, 1200);
+                }
+            })();
+        }
+    }
+
+    function checkQuiz(topicIdx){
+        const courseId = new URLSearchParams(window.location.search).get('id');
+        const course = COURSES[courseId];
+        const topic = course.topics[topicIdx];
+        let correct = 0;
+        topic.quiz.forEach(function(q, qi){
+            const selected = document.querySelector('input[name="q'+topicIdx+'_'+qi+'"]:checked');
+            const ans = q.ans;
+            q.opts.forEach(function(_,oi){
+                document.getElementById('lbl_q'+topicIdx+'_'+qi+'_'+oi).className='';
+            });
+            document.getElementById('lbl_q'+topicIdx+'_'+qi+'_'+ans).classList.add('correct');
+            if(selected){
+                if(parseInt(selected.value)===ans) correct++;
+                else document.getElementById('lbl_q'+topicIdx+'_'+qi+'_'+parseInt(selected.value)).classList.add('wrong');
+            }
+        });
+        const r = document.getElementById('result_'+topicIdx);
+        const pct = Math.round(correct/topic.quiz.length*100);
+        r.className = 'quiz-result show';
+        r.style.background = pct>=60?'#eafaf1':'#fdf0ef';
+        r.style.color = pct>=60?'#27ae60':'#e74c3c';
+        r.innerHTML = '<i class="fas fa-'+(pct>=60?'check-circle':'times-circle')+' me-2"></i>You scored '+correct+'/'+topic.quiz.length+' ('+pct+'%) '+(pct>=60?'— Great job!':'— Review the notes and try again.');
+
+        // Gamification: record quiz and award XP
+        if(typeof Gamification !== 'undefined') {
+            Gamification.completeTopic(courseId, topicIdx);
+            Gamification.recordQuiz(courseId, topicIdx, correct, topic.quiz.length);
+        }
+
+        // Master Quiz Unlock Check
+        if (pct >= 60) {
+            window.completedTopics.add(topicIdx);
+            localStorage.setItem('completed_' + courseId, JSON.stringify(Array.from(window.completedTopics)));
+            checkMasterQuizUnlock(courseId);
+
+            // Update progress in Supabase
+            if (typeof Enrollment !== 'undefined' && course) {
+                const totalTopics = course.topics.length;
+                const completedCount = window.completedTopics.size;
+                const progressPct = Math.round((completedCount / totalTopics) * 100);
+                Enrollment.updateProgress(courseId, progressPct);
+            }
+        }
+
+        // Certificate: show modal if scored 80%+ and there is no Master Quiz
+        if (pct >= 80 && !course.masterQuiz) {
+            (async function(){
+                const user = await (typeof Auth !== 'undefined' ? Auth.getCurrentUser() : null);
+                const studentName = user ? user.full_name : 'Student';
+                if(typeof Certificate !== 'undefined') {
+                    setTimeout(function(){ Certificate.showModal(studentName, course.title, pct); }, 1200);
+                }
+            })();
+        }
+    }
+
+    // Initialize AI Chatbot
+    (function(){
+        const cid = new URLSearchParams(window.location.search).get('id');
+        if (cid && COURSES[cid]) Chatbot.init(cid, COURSES[cid]);
+    })();
+    </script>
+    </div>
+    <script>
+        function collapseSidebar() {
+            document.body.classList.toggle('sidebar-collapsed');
+            localStorage.setItem('sidebarCollapsed', document.body.classList.contains('sidebar-collapsed'));
+        }
+        // Restore collapsed state on load
+        if (localStorage.getItem('sidebarCollapsed') === 'true') {
+            document.body.classList.add('sidebar-collapsed');
+        }
+        function toggleSidebar() {
+            document.getElementById('dashSidebar').classList.toggle('open');
+            document.getElementById('sidebarOverlay').classList.toggle('show');
+        }
+    </script>
+</body>
+</html>

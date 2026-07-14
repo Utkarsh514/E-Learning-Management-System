@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Edu Learners : All Courses</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta name="description" content="Browse all courses at EduLearners - Learn HTML, CSS, JavaScript, Python, AWS and more.">
+    <link href="img/icon.png" rel="icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="css/auth.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Nunito', sans-serif; background: #f0f2f5; }
+
+        .courses-container { padding: 30px; max-width: 1100px; margin: 0 auto; }
+
+        /* Hero */
+        .courses-hero {
+            background: linear-gradient(135deg, #181d38 0%, #2d3561 50%, #fb873f 100%);
+            border-radius: 20px;
+            padding: 40px;
+            color: #fff;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        .courses-hero::before {
+            content: '';
+            position: absolute;
+            top: -60%;
+            right: -15%;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(251,135,63,0.25) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .courses-hero h1 { font-size: 2rem; font-weight: 800; margin-bottom: 8px; position: relative; }
+        .courses-hero h1 span { color: #fb873f; }
+        .courses-hero p { font-size: 0.95rem; opacity: 0.85; position: relative; }
+
+        /* Search & Filter Bar */
+        .filter-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 14px 16px 14px 44px;
+            border: 2px solid #e8ecf1;
+            border-radius: 12px;
+            font-size: 0.92rem;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 600;
+            transition: all 0.2s;
+            background: #fff;
+        }
+        .search-box input:focus { outline: none; border-color: #fb873f; box-shadow: 0 0 0 3px rgba(251,135,63,0.1); }
+        .search-box i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #9ba5b3; }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid #e8ecf1;
+            border-radius: 12px;
+            background: #fff;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Nunito', sans-serif;
+            color: #5e6d82;
+        }
+        .filter-btn:hover, .filter-btn.active { border-color: #fb873f; color: #fb873f; background: rgba(251,135,63,0.06); }
+
+        /* Course Grid */
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+        .course-card {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            border: 2px solid transparent;
+        }
+        .course-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.1);
+            border-color: rgba(251,135,63,0.2);
+        }
+        .course-card:hover { color: inherit; }
+        .card-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        .card-content { padding: 20px; }
+        .card-content h3 { font-size: 1.05rem; font-weight: 800; color: #181d38; margin-bottom: 8px; }
+        .card-content p { font-size: 0.85rem; color: #5e6d82; line-height: 1.6; margin-bottom: 12px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .card-meta { display: flex; justify-content: space-between; align-items: center; }
+        .card-meta .rating { color: #f39c12; font-size: 0.82rem; font-weight: 700; }
+        .card-meta .rating i { margin-right: 3px; }
+        .card-price {
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.82rem;
+        }
+        .card-price.free { background: rgba(39,174,96,0.1); color: #27ae60; }
+        .card-price.paid { background: rgba(251,135,63,0.1); color: #fb873f; }
+        .card-tags { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+        .card-tag { padding: 4px 10px; background: #f0f2f5; border-radius: 6px; font-size: 0.75rem; color: #5e6d82; font-weight: 700; }
+
+        /* Empty state */
+        .no-results { text-align: center; padding: 60px 20px; color: #5e6d82; }
+        .no-results i { font-size: 3rem; color: #e8ecf1; margin-bottom: 16px; }
+        .no-results h3 { font-size: 1.2rem; font-weight: 800; color: #181d38; margin-bottom: 8px; }
+
+        @media (max-width: 768px) {
+            .courses-container { padding: 16px; }
+            .courses-hero { padding: 28px 20px; }
+            .courses-hero h1 { font-size: 1.5rem; }
+            .course-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="dash-body">
+
+    <!-- Sidebar -->
+    <nav class="dash-sidebar" id="dashSidebar">
+        <a href="index.html" class="sidebar-brand">
+            <img src="img/icon.png" alt="Logo">
+            <span>Edu<em>Learners</em></span>
+        </a>
+        <button class="sidebar-collapse-btn" onclick="collapseSidebar()" title="Collapse sidebar"><i class="fas fa-bars"></i></button>
+        <div class="sidebar-nav">
+            <div class="sidebar-label">Main</div>
+            <a href="student-dashboard.html" class="sidebar-link"><i class="fas fa-th-large"></i> <span>Dashboard</span></a>
+            <a href="courses.html" class="sidebar-link active"><i class="fas fa-book-open"></i> <span>All Courses</span></a>
+            <a href="analytics.html" class="sidebar-link"><i class="fas fa-chart-line"></i> <span>Analytics</span></a>
+
+            <div class="sidebar-label">Pages</div>
+            <a href="about.html" class="sidebar-link"><i class="fas fa-info-circle"></i> <span>About Us</span></a>
+            <a href="contact.html" class="sidebar-link"><i class="fas fa-envelope"></i> <span>Contact</span></a>
+        </div>
+        <div class="sidebar-footer">
+            <button class="sidebar-logout" onclick="Auth.logout()"><i class="fas fa-sign-out-alt"></i> <span>Log Out</span></button>
+        </div>
+    </nav>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <!-- Top Bar -->
+    <div class="dash-topbar">
+        <div style="display:flex;align-items:center;">
+            <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+            <span style="font-weight:700;color:#181d38;font-size:1.1rem;">All Courses</span>
+        </div>
+        <div class="dash-user"></div>
+    </div>
+
+    <!-- Content -->
+    <div class="dash-container">
+        <div class="courses-container">
+
+            <!-- Hero -->
+            <div class="courses-hero">
+                <h1>Explore Our <span>Courses</span></h1>
+                <p>Discover expert-led courses in programming, cloud computing, and more. Start learning today!</p>
+            </div>
+
+            <!-- Search & Filter -->
+            <div class="filter-bar">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="courseSearch" placeholder="Search courses..." oninput="filterCourses()">
+                </div>
+                <button class="filter-btn active" onclick="setFilter('all', this)">All</button>
+                <button class="filter-btn" onclick="setFilter('free', this)">Free</button>
+                <button class="filter-btn" onclick="setFilter('paid', this)">Paid</button>
+            </div>
+
+            <!-- Course Grid -->
+            <div class="course-grid" id="courseGrid"></div>
+            <div class="no-results" id="noResults" style="display:none;">
+                <i class="fas fa-search"></i>
+                <h3>No courses found</h3>
+                <p>Try adjusting your search or filter.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function collapseSidebar() {
+            document.body.classList.toggle('sidebar-collapsed');
+            localStorage.setItem('sidebarCollapsed', document.body.classList.contains('sidebar-collapsed'));
+        }
+        if (localStorage.getItem('sidebarCollapsed') === 'true') { document.body.classList.add('sidebar-collapsed'); }
+        function toggleSidebar() {
+            document.getElementById('dashSidebar').classList.toggle('open');
+            document.getElementById('sidebarOverlay').classList.toggle('show');
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/courses-data.js"></script>
+    <script>
+        let currentFilter = 'all';
+
+        const COURSE_LIST = [
+            { id: 'html', title: 'HTML Course for Beginners', desc: 'Learn the fundamentals of HTML — the backbone of every website. Build real web pages from scratch.', img: 'img/course-1.jpg', price: 'free', tags: ['Web Dev', 'Frontend'], rating: '4.55', learners: '5.2L+' },
+            { id: 'css', title: 'Front End Development — CSS', desc: 'Master CSS styling, layouts, Flexbox, Grid, and responsive design for modern websites.', img: 'img/course-2.jpg', price: '₹199', tags: ['Web Dev', 'Frontend'], rating: '4.55', learners: '5.2L+' },
+            { id: 'javascript', title: 'JavaScript Essentials', desc: 'Learn JavaScript from basics to advanced concepts — DOM, events, async, and ES6+ features.', img: 'img/course-3.jpg', price: 'free', tags: ['Web Dev', 'Programming'], rating: '4.60', learners: '8L+' },
+            { id: 'python', title: 'Python Programming', desc: 'A complete Python course covering fundamentals, data structures, OOP, and real-world projects.', img: 'img/course-4.jpg', price: 'free', tags: ['Programming', 'Data'], rating: '4.70', learners: '10L+' },
+            { id: 'aws', title: 'AWS for Beginners', desc: 'Get started with Amazon Web Services — EC2, S3, Lambda, and cloud architecture basics.', img: 'img/course-7.jpg', price: 'free', tags: ['Cloud', 'DevOps'], rating: '4.53', learners: '1L+' },
+            { id: 'java', title: 'Java Programming', desc: 'Learn Java from scratch — OOP, collections, file I/O, multithreading, and build projects.', img: 'img/course-11.jpg', price: 'free', tags: ['Programming', 'Backend'], rating: '4.45', learners: '5L+' },
+            { id: 'chatgpt', title: 'ChatGPT for Beginners', desc: 'Learn to use ChatGPT effectively for productivity, coding, writing, and creative projects.', img: 'img/course-5.jpg', price: '₹99', tags: ['AI', 'Productivity'], rating: '4.65', learners: '3L+' },
+            { id: 'excel', title: 'MS Excel Mastery', desc: 'Master Excel formulas, pivot tables, charts, VLOOKUP, macros, and data analysis techniques.', img: 'img/course-6.jpg', price: '₹149', tags: ['Productivity', 'Data'], rating: '4.50', learners: '2L+' },
+            { id: 'sql', title: 'SQL & Database Fundamentals', desc: 'Learn SQL queries, joins, subqueries, indexes, and database design from the ground up.', img: 'img/course-8.jpg', price: 'free', tags: ['Database', 'Backend'], rating: '4.58', learners: '4L+' },
+        ];
+
+        function renderCourses() {
+            const search = document.getElementById('courseSearch').value.toLowerCase();
+            const grid = document.getElementById('courseGrid');
+            const noResults = document.getElementById('noResults');
+
+            const filtered = COURSE_LIST.filter(c => {
+                const matchSearch = c.title.toLowerCase().includes(search) || c.desc.toLowerCase().includes(search) || c.tags.some(t => t.toLowerCase().includes(search));
+                const matchFilter = currentFilter === 'all' || (currentFilter === 'free' && c.price === 'free') || (currentFilter === 'paid' && c.price !== 'free');
+                return matchSearch && matchFilter;
+            });
+
+            if (filtered.length === 0) {
+                grid.style.display = 'none';
+                noResults.style.display = 'block';
+                return;
+            }
+
+            grid.style.display = 'grid';
+            noResults.style.display = 'none';
+
+            grid.innerHTML = filtered.map(c => `
+                <a href="course.html?id=${c.id}" class="course-card">
+                    <img src="${c.img}" alt="${c.title}" class="card-img">
+                    <div class="card-content">
+                        <div class="card-tags">${c.tags.map(t => `<span class="card-tag">${t}</span>`).join('')}</div>
+                        <h3>${c.title}</h3>
+                        <p>${c.desc}</p>
+                        <div class="card-meta">
+                            <span class="rating"><i class="fas fa-star"></i> ${c.rating} • ${c.learners} Learners</span>
+                            <span class="card-price ${c.price === 'free' ? 'free' : 'paid'}">${c.price === 'free' ? 'Free' : c.price}</span>
+                        </div>
+                    </div>
+                </a>
+            `).join('');
+        }
+
+        function filterCourses() { renderCourses(); }
+
+        function setFilter(filter, btn) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderCourses();
+        }
+
+        renderCourses();
+    </script>
+</body>
+</html>

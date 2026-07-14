@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Edu Learners : Log In</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Log in to your Edu Learners account" name="description">
+    <link href="img/icon.png" rel="icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="css/auth.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="auth-wrapper">
+        <!-- Left Panel -->
+        <div class="auth-left">
+            <div class="floating-shapes">
+                <span></span><span></span><span></span>
+            </div>
+            <img src="img/icon1.png" alt="Edu Learners" class="auth-illustration">
+            <h2>Welcome Back!</h2>
+            <p>Continue your learning journey. Access your courses, track your progress, and achieve your goals.</p>
+        </div>
+
+        <!-- Right Panel -->
+        <div class="auth-right">
+            <div class="auth-card">
+                <div class="brand-header">
+                    <img src="img/icon.png" alt="Edu Learners Logo">
+                    <h3>Edu<span>Learners</span></h3>
+                    <p>Log in to your account</p>
+                </div>
+
+                <!-- Alert Box -->
+                <div class="auth-alert" id="loginAlert"></div>
+
+                <!-- Login Form -->
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="auth-field">
+                        <label>Email Address</label>
+                        <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                        <span class="field-icon"><i class="fas fa-envelope"></i></span>
+                    </div>
+
+                    <div class="auth-field">
+                        <label>Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                        <span class="field-icon"><i class="fas fa-lock"></i></span>
+                    </div>
+
+                    <div class="auth-extras">
+                        <label><input type="checkbox"> Remember me</label>
+                        <a href="#">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="auth-btn">
+                        <i class="fas fa-sign-in-alt me-2"></i> Log In
+                    </button>
+                </form>
+
+
+
+                <div class="auth-footer">
+                    Don't have an account? <a href="signup.html">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Check if already logged in
+        (async () => {
+            const loggedIn = await Auth.isLoggedIn();
+            if (loggedIn) await Auth.goToDashboard();
+        })();
+
+        function showAlert(msg, type) {
+            const alert = document.getElementById('loginAlert');
+            alert.className = 'auth-alert alert-' + type;
+            alert.innerHTML = '<i class="fas fa-' + (type === 'error' ? 'exclamation-circle' : 'check-circle') + '"></i> ' + msg;
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            // Show loading state
+            const btn = document.querySelector('.auth-btn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> Logging in...';
+
+            const result = await Auth.login(email, password);
+            if (result.success) {
+                showAlert('Login successful! Redirecting...', 'success');
+                setTimeout(() => { Auth.goToDashboard(); }, 800);
+            } else {
+                showAlert(result.message, 'error');
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-sign-in-alt me-2"></i> Log In';
+            }
+        }
+
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,71 @@
+# ==========================================
+#  EduLearners — .gitignore
+# ==========================================
+
+# ----- OS generated files -----
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ----- Editor & IDE files -----
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+.project
+.settings/
+.classpath
+*.code-workspace
+
+# ----- Node / NPM -----
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# ----- Build output -----
+dist/
+build/
+out/
+*.min.css.map
+*.min.js.map
+
+# ----- SASS / SCSS cache -----
+.sass-cache/
+*.css.map
+
+# ----- Python (helper scripts) -----
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+.env
+venv/
+.venv/
+
+# ----- Environment & secrets -----
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# ----- Logs -----
+logs/
+*.log
+
+# ----- Misc -----
+*.bak
+*.tmp
+*.temp
+*.orig
