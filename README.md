@@ -25,9 +25,30 @@ A fully responsive, modern **E-Learning Management System** built with HTML, CSS
 
 ## 📸 Screenshots
 
-| Home Page | Course Catalog | Student Dashboard |
-| :---: | :---: | :---: |
-| ![Home](img/banner-1.jpg) | ![Courses](img/course-1.jpg) | ![Dashboard](img/carousel-1.jpg) |
+### 🔐 Login Page
+<p align="center">
+  <img src="screenshots/login-page.png" alt="Login Page" width="80%"/>
+</p>
+
+### 👨‍🎓 Student Dashboard
+<p align="center">
+  <img src="screenshots/student-dashboard.png" alt="Student Dashboard" width="80%"/>
+</p>
+
+### 📖 Course Detail
+<p align="center">
+  <img src="screenshots/course-detail.png" alt="Course Detail Page" width="80%"/>
+</p>
+
+### 📝 Course Quiz
+<p align="center">
+  <img src="screenshots/course-quiz.png" alt="Course Quiz" width="80%"/>
+</p>
+
+### 📊 Analytics Dashboard
+<p align="center">
+  <img src="screenshots/analytics-dashboard.png" alt="Analytics Dashboard" width="80%"/>
+</p>
 
 ---
 
@@ -153,6 +174,13 @@ E-Learning-Management-System/
 ├── scss/                       # 🎨 SCSS source files
 │   ├── bootstrap/              # Bootstrap SCSS
 │   └── bootstrap.scss          # Bootstrap entry point
+│
+├── screenshots/                # 📸 App screenshots for README
+│   ├── student-dashboard.png
+│   ├── course-detail.png
+│   ├── course-quiz.png
+│   ├── login-page.png
+│   └── analytics-dashboard.png
 │
 └── .gitignore                  # Git ignore rules
 ```
